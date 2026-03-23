@@ -1,0 +1,382 @@
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --bg: #0a0a0f;
+  --bg2: #110f1a;
+  --purple: #9b59b6;
+  --purple-light: #c39bd3;
+  --purple-glow: #7d3c98;
+  --accent: #e056fd;
+  --white: #f0eaf8;
+  --gray: #888;
+  --card-bg: #16112a;
+  --card-border: #2e1f4a;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 10px; }
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  text-align: center;
+  padding: 80px 20px 60px;
+  background: linear-gradient(180deg, #1a0a2e 0%, var(--bg) 100%);
+  overflow: hidden;
+}
+
+.header-glow {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(155, 89, 182, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.site-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(224, 86, 253, 0.6), 0 0 60px rgba(224, 86, 253, 0.2);
+  margin-bottom: 12px;
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 0 0 30px rgba(224, 86, 253, 0.6), 0 0 60px rgba(224, 86, 253, 0.2); }
+  50% { text-shadow: 0 0 50px rgba(224, 86, 253, 0.9), 0 0 100px rgba(224, 86, 253, 0.4); }
+}
+
+.site-subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  color: var(--purple-light);
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  background: rgba(155, 89, 182, 0.1);
+}
+
+nav a:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  box-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(155, 89, 182, 0.1);
+  flex-wrap: wrap;
+}
+
+.about-avatar {
+  font-size: 5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 20px rgba(224, 86, 253, 0.5));
+}
+
+.about-text h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.about-text p {
+  color: var(--purple-light);
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.skill-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(155, 89, 182, 0.2);
+  border: 1px solid var(--purple);
+  color: var(--purple-light);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ANIME SECTION ===== */
+.anime-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--gray);
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+}
+
+/* ===== ANIME GRID ===== */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* ===== ANIME CARD ===== */
+.anime-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.anime-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 50px rgba(155, 89, 182, 0.4);
+  border-color: var(--purple);
+}
+
+.anime-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.anime-card:hover::before {
+  opacity: 1;
+}
+
+.card-img-wrapper {
+  width: 100%;
+  background: linear-gradient(135deg, #1a0a2e, #2e1f4a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.anime-card:hover .card-img-wrapper img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.card-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.card-genre {
+  font-size: 0.78rem;
+  color: var(--purple);
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--purple-light);
+  line-height: 1.5;
+}
+
+.card-rating {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: gold;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-section {
+  padding: 60px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.contact-section p {
+  color: var(--purple-light);
+  margin-bottom: 8px;
+}
+
+.highlight-email {
+  color: var(--accent) !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px !important;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.social-btn {
+  background: rgba(155, 89, 182, 0.15);
+  border: 1px solid var(--purple);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.social-btn:hover {
+  background: var(--purple);
+  box-shadow: 0 0 25px rgba(155, 89, 182, 0.6);
+  transform: translateY(-3px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--card-border);
+  color: var(--gray);
+  font-size: 0.9rem;
+  background: var(--bg2);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .skill-tags {
+    justify-content: center;
+  }
+
+  .anime-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .card-img-wrapper {
+    height: 150px;
+  }
+}
+
+/* ===== FADE IN ANIMATION ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anime-card {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
